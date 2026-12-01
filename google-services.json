@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "384734787189",
+    "project_id": "c4g-food-app",
+    "storage_bucket": "c4g-food-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:384734787189:android:8a329055557a116d6daa3c",
+        "android_client_info": {
+          "package_name": "com.bluejaybites.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLhw0ABdi-5Z2xzUHwXKYS1-vDrx0ctNg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
