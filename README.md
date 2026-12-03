@@ -216,6 +216,10 @@ _Timmy Brienza_
 _Iñigo Peleteiro Zorrilla_
 * Iñigo is a Creighton international student comming from university of Deusto, in Bilbao, Spain . He studies Software engineering and he is used to work as System administrator and DevOps, he is part of the 0xdecode CS team and is an active volunteer as reinforcement teacher at itaka eskolapios.
 
+_Yewon Yu_
+* Yewon is a student at Ewha Womans University in South Korea majoring in cybersecurity. She studied at Creighton University as an exchange student in the Fall 2026 semester. Yewon joined Creighton for Good to apply what she learned in class to a real project and to learn more about how a software project works end to end, from cybersecurity to CI/CD.
+
+
 ## Contributions
 
 For details on contributing to the application, take a look [here](https://github.com/Creighton4Good/BlueJay-Bites?tab=contributing-ov-file)
