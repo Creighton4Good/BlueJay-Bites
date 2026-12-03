@@ -211,7 +211,9 @@ _Catherine Larson_
 * Catherine is a Creighton University student graduating in 2027. She is double-majoring in Data Science and Computer Science, and minoring in Musical Theatre and Mathematics. She is a member of Creighton's College of Arts & Sciences Honors Program. Catherine is enthusiastic about sharing her project management, quality assurance, and programming skills to assist the community! Through Bluejay Bites, Catherine is excited to contribute to establishing consistent documentation to maintain Bluejay Bites' open-source compatibility.
 
 _Timmy Brienza_
-* Timmy is a student at Creighton University studying Business Intelligence and Analytics along with Computer Science. Outside of Creighton for Good, he serves as his fraternity's VP of Administration, works as a campus tour guide, and enjoys participating in intramural sports with his friends. Timmy joined Creighton for Good to learn more about software development and grow in his computer science abilities. 
+* Timmy is a student at Creighton University studying Business Intelligence and Analytics along with Computer Science. Outside of Creighton for Good, he serves as his fraternity's VP of Administration, works as a campus tour guide, and enjoys participating in intramural sports with his friends. Timmy joined Creighton for Good to learn more about software development and grow in his computer science abilities.
+_Iñigo Peleteiro Zorrilla_
+* Iñigo is a Creighton international student comming from university of Deusto, in Bilbao, Spain . He studies Software engineering and he is used to work as System administrator and DevOps, he is part of the 0xdecode CS team and is an active volunteer as reinforcement teacher at itaka eskolapios.
 
 ## Contributions
 
