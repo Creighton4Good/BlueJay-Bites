@@ -207,6 +207,9 @@ _Jerome Bustarga_
 _Torin O'Connor_
 * A Creighton University student of the class of 2028, with a major in Data Science. In his free time, he enjoys playing sports, his trombone, and traveling the world. He saw the opportunity this project provided to help the environment and local communities and was excited to make a positive impact.
 
+_Catherine Larson_
+* Catherine is a Creighton University student graduating in 2027. She is double-majoring in Data Science and Computer Science, and minoring in Musical Theatre and Mathematics. She is a member of Creighton's College of Arts & Sciences Honors Program. Catherine is enthusiastic about sharing her project management, quality assurance, and programming skills to assist the community! Through Bluejay Bites, Catherine is excited to contribute to establishing consistent documentation to maintain Bluejay Bites' open-source compatibility.
+
 ## Contributions
 
 For details on contributing to the application, take a look [here](https://github.com/Creighton4Good/BlueJay-Bites?tab=contributing-ov-file)
