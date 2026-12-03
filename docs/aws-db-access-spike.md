@@ -22,6 +22,26 @@ This was raised as a blocker in the 11/13 meeting. It also has downsides beyond 
 - The database has to be reachable from the internet for this to work at all.
 - Onboarding a new member needs someone with EC2 permissions to edit the security group.
 
+### Current state (checked 2026-12-03)
+
+- The RDS instance is **publicly accessible**. Its endpoint resolves to a public IP.
+- The security group `bjbites-staging-db` has about 15 per-person inbound rules. Many of them are Creighton campus addresses (`147.134.x.x`), which change often.
+- One rule is IPv6, which doesn't work with this IPv4 endpoint, and one looks like a typo (`.0/32`).
+- The backend reaches the database through a security-group rule, not an IP rule. Options A and C would use the same pattern.
+- Single AZ (`us-east-2b`), no Multi-AZ.
+
+To connect from MySQL Workbench or the local backend, each team member has to:
+
+1. Find their current public IPv4 address.
+2. Add an inbound rule for MySQL/3306 from that address with `/32`.
+3. Do it again whenever their IP changes, for example on a different network, on campus vs. home, or after a router restart.
+
+This was raised as a blocker in the 11/13 meeting. It also has downsides beyond the hassle:
+
+- The rule list grows over time and nobody knows which entries are still in use.
+- The database has to be reachable from the internet for this to work at all.
+- Onboarding a new member needs someone with EC2 permissions to edit the security group.
+
 ## Goal
 
 Team members can connect to the staging database from any network:
@@ -36,7 +56,7 @@ Team members can connect to the staging database from any network:
 
 ### A. Session Manager port forwarding through a small EC2 instance
 
-Run a tiny EC2 instance in the same VPC as RDS. It has the SSM agent and no inbound rules at all. Developers open a tunnel through Session Manager:
+Run a tiny EC2 instance in the same VPC as RDS. It has the SSM agent and no inbound rules at all. Developers open a tunnel through Session Manager.
 
 Then connect MySQL Workbench or the backend to `127.0.0.1:3306`.
 
@@ -56,7 +76,7 @@ Use the existing Fargate task for `bjbites-backend` as the tunnel host instead o
 
 ### C. EC2 Instance Connect Endpoint
 
-An EC2 Instance Connect Endpoint (EIC Endpoint) in the VPC can open a TCP tunnel to a private IP:
+An EC2 Instance Connect Endpoint (EIC Endpoint) in the VPC can open a TCP tunnel to a private IP.
 
 **Pros:** The endpoint itself has no hourly charge, and there is no instance to maintain.
 **Cons / to verify:**
@@ -76,6 +96,6 @@ An EC2 Instance Connect Endpoint (EIC Endpoint) in the VPC can open a TCP tunnel
 ## Open questions
 
 - Who has IAM permission to create the endpoint or instance and to change RDS and the security groups? Probably Torin, or someone with admin access.
-- Is the RDS instance in private subnets, or public subnets with a public IP? This affects C and A.
+- It is publicly accessible, so it sits in public subnets. Once A or C works, we can remove the IP rules and set it to **not publicly accessible**.
 - Does the local backend's connection string need changes? With a tunnel it is just `127.0.0.1:3306`, which should not change any code.
 - Should the extra cost of option A be approved with Dr. Lumbard or Amina Holt first?
