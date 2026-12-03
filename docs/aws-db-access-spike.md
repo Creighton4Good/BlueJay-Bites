@@ -2,7 +2,7 @@
 
 Issue: #289, "[Spike] Create AWS Systems Manager or way to not need inbound rules to access AWS DB"
 
-Status: **In progress.** Options are researched. Nothing has been built or tested in AWS yet.
+Status: **In progress.** Option C was tested on 2026-12-03 and does not work for RDS. Option A is the recommended next step.
 
 ---
 
@@ -84,18 +84,16 @@ An EC2 Instance Connect Endpoint (EIC Endpoint) in the VPC can open a TCP tunnel
 - The RDS private IP can change, for example after maintenance or failover.
 - Sessions are limited to about 1 hour.
 
+**Test result (2026-12-03): does not work for RDS.**
+I created an endpoint in the RDS subnet, allowed 3306 from its security group on `bjbites-staging-db`, and opened a tunnel with `aws ec2-instance-connect open-tunnel`. The tunnel opens, but connecting is rejected with:
+
+> The specified RemotePort is not valid. Specify either 22 or 3389
+
+EIC endpoints only allow ports 22 (SSH) and 3389 (RDP), so they cannot reach MySQL on 3306 directly. Using EIC would require SSHing into an EC2 instance and forwarding from there, which needs an instance anyway, the same as option A.
 ---
 
-## Recommendation (draft)
+## Recommendation
 
-1. **Test option C first.** It has no ongoing cost, which matters because staging already runs about $30–35/month against the $25 budget.
-2. If C cannot reach RDS on 3306, or the 1-hour limit or changing IP is too painful, **use option A**.
+1. ~~Test option C first.~~ Tested. It does not support port 3306 (see above).
+2. **Use option A.** Every working option needs a small EC2 instance in the VPC, and SSM port forwarding is the simplest way to use one.
 3. Avoid B for routine use. It is fine as a one-off emergency path.
-
-
-## Open questions
-
-- Who has IAM permission to create the endpoint or instance and to change RDS and the security groups? Probably Torin, or someone with admin access.
-- It is publicly accessible, so it sits in public subnets. Once A or C works, we can remove the IP rules and set it to **not publicly accessible**.
-- Does the local backend's connection string need changes? With a tunnel it is just `127.0.0.1:3306`, which should not change any code.
-- Should the extra cost of option A be approved with Dr. Lumbard or Amina Holt first?
