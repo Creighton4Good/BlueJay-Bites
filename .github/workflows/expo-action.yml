@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write # Required to create tags and GitHub Releases
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,7 +37,7 @@ jobs:
       - name: 📦 Install dependencies
         run: npm ci
 
-      - name: 🚀 Build app
+      - name: 🚀 Build app (AAB for Play Store)
         id: eas_build
         run: |
           # Waits for the build; the step fails if the EAS build fails
@@ -44,8 +45,20 @@ jobs:
           ARTIFACT_URL=$(echo "$BUILD_JSON" | jq -r '.[0].artifacts.buildUrl')
           echo "artifact_url=$ARTIFACT_URL" >> "$GITHUB_OUTPUT"
 
-      - name: ⬇️ Download Android binary
-        run: curl -fL "${{ steps.eas_build.outputs.artifact_url }}" -o app-release.aab
+      - name: 🚀 Build app (APK for direct install)
+        id: eas_build_apk
+        run: |
+          BUILD_JSON=$(eas build --platform android --profile production-apk --non-interactive --json)
+          ARTIFACT_URL=$(echo "$BUILD_JSON" | jq -r '.[0].artifacts.buildUrl')
+          echo "artifact_url=$ARTIFACT_URL" >> "$GITHUB_OUTPUT"
+
+      - name: ⬇️ Download Android binaries
+        env:
+          AAB_URL: ${{ steps.eas_build.outputs.artifact_url }}
+          APK_URL: ${{ steps.eas_build_apk.outputs.artifact_url }}
+        run: |
+          curl -fL "$AAB_URL" -o app-release.aab
+          curl -fL "$APK_URL" -o app-release.apk
 
       - name: 🏷️ Bump & push Git tag
         id: tag_version
@@ -59,5 +72,7 @@ jobs:
         with:
           tag_name: ${{ steps.tag_version.outputs.new_tag }}
           name: Release ${{ steps.tag_version.outputs.new_tag }}
-          files: app-release.aab
+          files: |
+            app-release.aab
+            app-release.apk
           generate_release_notes: true
