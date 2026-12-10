@@ -10,6 +10,11 @@
         "EXPO_PUBLIC_API_URL": "https://bjbites-staging.creighton.edu"
       }
     },
-    "production": {}
+    "production": {},
+    "production-apk": {
+      "android": {
+        "buildType": "apk"
+      }
+    }
   }
 }
