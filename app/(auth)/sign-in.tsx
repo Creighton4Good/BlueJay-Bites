@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import * as WebBrowser from "expo-web-browser";
 import {MOBILE_LOGIN_URL, exchangeMobileAuthCode, registerForPushNotificationsAsync, addPushToken} from "@/lib/api";
-import { useSession } from "@/app/contexts/session-context";
+import { useSession } from "@/contexts/session-context";
 
 /**
  * Sign-in screen for Microsoft Entra authentication.

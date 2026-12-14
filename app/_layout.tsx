@@ -7,7 +7,7 @@ import {
 import { 
   SessionProvider,
   useSession,
-} from "@/app/contexts/session-context";
+} from "@/contexts/session-context";
  
 /**
  * Shared navigation theme for the entire app.

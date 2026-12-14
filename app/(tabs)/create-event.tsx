@@ -26,7 +26,7 @@ import {
 } from "@/lib/api";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Picker } from "@react-native-picker/picker";
-import { useSession } from "@/app/contexts/session-context";
+import { useSession } from "@/contexts/session-context";
 import { OrganizerRouteGuard } from "@/components/organizer-route-guard";
 
 /**

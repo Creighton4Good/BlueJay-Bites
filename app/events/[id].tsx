@@ -14,7 +14,7 @@ import {
 
 import { Stack, router, useLocalSearchParams, useFocusEffect } from "expo-router";
 import { Event, closeEvent, fetchEventById } from "@/lib/api";
-import { useSession } from "@/app/contexts/session-context";
+import { useSession } from "@/contexts/session-context";
 
 /**
  * Shared event-details screen.

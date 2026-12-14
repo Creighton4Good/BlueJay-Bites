@@ -1,7 +1,7 @@
 import React from "react";
 import { useTheme } from "@react-navigation/native";
 import { Tabs } from "expo-router";
-import { useSession } from "@/app/contexts/session-context";
+import { useSession } from "@/contexts/session-context";
 import {IconSymbol} from "@/components/ui/icon-symbol";
 
 /**

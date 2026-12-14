@@ -21,7 +21,7 @@ import {
 } from "@/lib/api";
 import {Stack} from "expo-router";
 import {Picker} from "@react-native-picker/picker";
-import {useSession} from "@/app/contexts/session-context";
+import {useSession} from "@/contexts/session-context";
 
 /**
  * User settings and role-management screen.

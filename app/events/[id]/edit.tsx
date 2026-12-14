@@ -22,7 +22,7 @@ import {
     UpdateEvent,
     updateEvent, FoodType, DietaryOption, fetchFoodTypes, fetchDietaryOptions,
 } from "@/lib/api";
-import { useSession } from "@/app/contexts/session-context";
+import { useSession } from "@/contexts/session-context";
 
 /**
  * Edit-event screen for organizers and admins.

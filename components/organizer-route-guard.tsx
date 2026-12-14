@@ -1,5 +1,5 @@
 import React, { type ReactNode } from "react";
-import { useSession } from "@/app/contexts/session-context";
+import { useSession } from "@/contexts/session-context";
 import { Redirect } from "expo-router";
 
 type OrganizerRouteGuardProps = {

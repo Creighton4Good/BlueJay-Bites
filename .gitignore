@@ -28,3 +28,11 @@ expo-env.d.ts
 # @end expo-cli
 
 .expo/
+.secrets
+dist/
+*.apk
+*.aab
+backend/.classpath
+backend/.project
+backend/.settings/
+private_script_Creighton-config/
