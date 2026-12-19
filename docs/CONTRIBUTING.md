@@ -17,6 +17,15 @@ If there is no existing issue for what you want to work on, open a new one descr
 Please show intention to maintain your features and code after you contribute a PR. Unmaintained code is a hassle for core developers. If you do not intend to maintain features you plan to contribute, please rethink your submission, or clearly state that in the PR description.
 Create PRs that cover only one specific issue/solution/bug. Do not create PRs that are huge monoliths and could have been split into multiple independent contributions.
 
+### Testing Guidelines
+Before creating a pull request, please follow the below steps to test your contribution thoroughly. Please complete these steps in order:
+
+1. Modify the code in your IDE of choice.
+2. If the change is a frontend change, create a new build on EAS Expo by following [this documentation](https://docs.google.com/document/d/1ZdCifgaFj6Nx2EPyp3GauQBH_Jo5W20MnOI3Jv3VZV4/edit?pli=1&tab=t.0).
+3. If the change is a backend change, create a new AWS deploy by following [this documentation](https://github.com/Creighton4Good/BlueJay-Bites/blob/main/docs/aws-staging.md).
+4. After Steps 2-3 are successfully tested, commit the changes to GitHub.
+5. Create a pull request.
+
 ### Creating a Pull Request (PR)
 Make changes on a separate branch with a meaningful name (such as update-user-roles or fix-map-flow), not on the master branch or the dev branch. This is commonly known as feature branch workflow. You may then send your changes as a pull request (PR) on GitHub.
 Please test (compile and run) your code before submitting changes! Ideally, provide test feedback in the PR description. Untested code will not be merged!
